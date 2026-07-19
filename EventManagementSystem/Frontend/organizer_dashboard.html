@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizer Console - EventPass</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="navbar-container"></header>
+
+    <div class="dashboard-layout">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <div>
+                <h1>Organizer <span class="text-gradient">Panel</span></h1>
+                <p class="text-muted">Manage your event scheduling, venues, and ticket sales logs</p>
+            </div>
+            <button onclick="openAddEventModal()" class="btn btn-primary"><i class="fas fa-plus"></i> Create New Event</button>
+        </div>
+
+        <!-- Metrics Overview Grid -->
+        <div class="stats-row">
+            <div class="stat-card glass">
+                <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+                <div class="stat-info">
+                    <div class="value" id="org-total-events">0</div>
+                    <div class="label">Total Events</div>
+                </div>
+            </div>
+            
+            <div class="stat-card glass secondary-stat">
+                <div class="stat-icon"><i class="fas fa-ticket-alt"></i></div>
+                <div class="stat-info">
+                    <div class="value" id="org-tickets-sold">0</div>
+                    <div class="label">Tickets Sold</div>
+                </div>
+            </div>
+
+            <div class="stat-card glass success-stat">
+                <div class="stat-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                <div class="stat-info">
+                    <div class="value" id="org-revenue">₹0.00</div>
+                    <div class="label">Revenue Generated</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Created Events Table -->
+        <div class="dashboard-section glass" style="padding: 2rem; border-radius: var(--radius-md);">
+            <h3>My Scheduled Events</h3>
+            <br>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Event ID</th>
+                            <th>Event Name</th>
+                            <th>Category</th>
+                            <th>Date & Time</th>
+                            <th>Price</th>
+                            <th>Available Tickets</th>
+                        </tr>
+                    </thead>
+                    <tbody id="org-events-body">
+                        <tr><td colspan="6" style="text-align:center;" class="text-muted">Loading events database...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Creating a New Event -->
+    <div id="add-event-modal" class="modal">
+        <div class="modal-content glass">
+            <span class="modal-close" onclick="closeAddEventModal()">&times;</span>
+            <h2 class="modal-title">Create New Event</h2>
+            
+            <form id="add-event-form" onsubmit="handleAddEventSubmit(event)">
+                <div class="form-group">
+                    <label for="evt-name">Event Name</label>
+                    <input type="text" id="evt-name" required placeholder="Tech Con 2026">
+                </div>
+                <div class="form-group">
+                    <label for="evt-category">Category</label>
+                    <select id="evt-category" required>
+                        <option value="Music Concert">Music Concert</option>
+                        <option value="Workshop">Workshop</option>
+                        <option value="Conference">Conference</option>
+                        <option value="Seminar">Seminar</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Cultural Event">Cultural Event</option>
+                        <option value="Comedy Show">Comedy Show</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="evt-date">Event Date</label>
+                    <input type="date" id="evt-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="evt-time">Event Time</label>
+                    <input type="time" id="evt-time" required>
+                </div>
+                <div class="form-group">
+                    <label for="evt-venue">Venue Name & City</label>
+                    <input type="text" id="evt-venue" required placeholder="Bangalore International Convention Center">
+                </div>
+                <div class="form-group">
+                    <label for="evt-price">Ticket Price (INR)</label>
+                    <input type="number" id="evt-price" required placeholder="1200">
+                </div>
+                <div class="form-group">
+                    <label for="evt-capacity">Ticket Availability / Seating Capacity</label>
+                    <input type="number" id="evt-capacity" required placeholder="500">
+                </div>
+                
+                <div style="display:flex; gap:1rem; margin-top:1.5rem;">
+                    <button type="button" class="btn btn-secondary" onclick="closeAddEventModal()" style="flex:1;">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="flex:2;">Publish Event</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 3rem 0; border-top: 1px solid var(--border-glass); font-size: 0.88rem; color: var(--text-muted);">
+        <p>&copy; 2026 EventPass Systems.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

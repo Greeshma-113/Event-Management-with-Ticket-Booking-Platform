@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Events - EventPass</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="navbar-container"></header>
+
+    <section class="hero" style="padding-top: 4rem; padding-bottom: 2rem;">
+        <h1>Explore <span class="text-gradient">Live</span> Events</h1>
+        <p>Browse through hundreds of events, filter by category or keywords, and secure your seats today.</p>
+    </section>
+
+    <!-- Search & Filter Controls -->
+    <div class="search-filter-container glass" style="max-width: 1000px; width: 90%; margin-bottom: 3rem;">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="search-input" placeholder="Search events, venues, cities...">
+        </div>
+        <div class="filter-box">
+            <select id="category-select">
+                <option value="">All Categories</option>
+                <option value="Music Concert">Music Concert</option>
+                <option value="Workshop">Workshop</option>
+                <option value="Conference">Conference</option>
+                <option value="Seminar">Seminar</option>
+                <option value="Sports">Sports</option>
+                <option value="Cultural Event">Cultural Event</option>
+                <option value="Comedy Show">Comedy Show</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Events Grid Container -->
+    <section class="events-sec" style="max-width: 1200px; width: 90%; margin: 0 auto; padding-top: 0;">
+        <div id="events-page-grid" class="events-grid">
+            <div style="grid-column: 1/-1; text-align:center; padding: 4rem 0;" class="text-muted">Loading events catalogue...</div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 3rem 0; border-top: 1px solid var(--border-glass); font-size: 0.88rem; color: var(--text-muted);">
+        <p>&copy; 2026 EventPass Systems.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

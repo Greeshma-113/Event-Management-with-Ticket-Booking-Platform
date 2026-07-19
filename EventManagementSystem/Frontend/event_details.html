@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details - EventPass</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="navbar-container"></header>
+
+    <div class="detail-layout">
+        <!-- Main details section -->
+        <div class="detail-main">
+            <div class="detail-hero-poster">
+                <i class="fas fa-ticket-alt"></i>
+            </div>
+            
+            <div class="detail-header">
+                <span class="badge badge-confirmed" id="detail-category" style="font-size:0.8rem; margin-bottom:8px;">Category</span>
+                <h1 id="detail-title">Loading Event Title...</h1>
+                <div class="event-meta-bar">
+                    <span><i class="far fa-calendar-alt"></i> <span id="detail-date">Date</span> at <span id="detail-time">Time</span></span>
+                    <span><i class="fas fa-map-marker-alt"></i> <span id="detail-venue">Venue Location</span></span>
+                </div>
+            </div>
+
+            <div class="detail-card glass">
+                <h3>About the Event</h3>
+                <p id="detail-desc">Loading event details and description...</p>
+            </div>
+
+            <div class="detail-card glass">
+                <h3>Venue & Organizer Information</h3>
+                <p id="detail-venue-info">Loading venue location information...</p>
+                <br>
+                <p><strong>Organizer:</strong> <span id="detail-organizer">Organizer Company</span></p>
+            </div>
+
+            <!-- Reviews and Ratings Module -->
+            <div class="detail-card glass reviews-section">
+                <h3>Attendee Reviews</h3>
+                
+                <div class="review-summary">
+                    <div class="review-avg-rating" id="avg-score">4.5</div>
+                    <div>
+                        <div class="review-stars" id="avg-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span style="font-size: 0.88rem; color: var(--text-muted);">Overall Rating</span>
+                    </div>
+                </div>
+
+                <!-- Add Review Form -->
+                <form id="add-review-form" class="review-form" onsubmit="submitReview(event)">
+                    <h4 style="margin-bottom: 0.75rem;">Write a Review</h4>
+                    <div class="form-group" style="margin-bottom: 0.75rem;">
+                        <label>Your Rating</label>
+                        <div class="star-rating-select">
+                            <i class="fas fa-star selected" onclick="setReviewStarRating(1)"></i>
+                            <i class="fas fa-star selected" onclick="setReviewStarRating(2)"></i>
+                            <i class="fas fa-star selected" onclick="setReviewStarRating(3)"></i>
+                            <i class="fas fa-star selected" onclick="setReviewStarRating(4)"></i>
+                            <i class="fas fa-star selected" onclick="setReviewStarRating(5)"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="review-comment-input">Comment</label>
+                        <textarea id="review-comment-input" rows="3" required placeholder="What was your experience?" style="width: 100%; background: rgba(0, 0, 0, 0.25); border: 1px solid var(--border-glass); border-radius: var(--radius-sm); padding: 10px; color: var(--text-main); font-family: inherit; font-size: 0.92rem; outline: none;"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="padding: 8px 16px; font-size:0.85rem; margin-top: 0.5rem;">Submit Review</button>
+                </form>
+
+                <!-- Reviews Feed -->
+                <div id="reviews-list" class="review-list">
+                    <p class="text-muted">Loading reviews...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar booking ticket panel -->
+        <div class="detail-sidebar">
+            <div class="booking-panel glass">
+                <h3 style="font-size: 1.25rem;">Secure Your Spot</h3>
+                <div class="ticket-price-box">
+                    <span class="price" id="detail-price">₹0.00</span>
+                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-top:4px;">Per Ticket</div>
+                </div>
+                <div class="ticket-avail" id="detail-avail">Loading availability...</div>
+                
+                <button id="book-now-trigger" class="btn btn-primary" style="width: 100%; padding: 12px; margin-top: 0.5rem;"><i class="fas fa-shopping-cart"></i> Book Tickets</button>
+                <a href="events.html" class="btn btn-secondary" style="width: 100%; text-align: center;">Back to Events</a>
+            </div>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 3rem 0; border-top: 1px solid var(--border-glass); font-size: 0.88rem; color: var(--text-muted);">
+        <p>&copy; 2026 EventPass Systems.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserve Seats - EventPass</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="navbar-container"></header>
+
+    <div class="booking-layout">
+        <h1 style="margin-bottom: 2rem; text-align:center;">Choose Your <span class="text-gradient">Seats</span></h1>
+        
+        <!-- Interactive Seating Layout Grid -->
+        <div class="seating-section glass">
+            <h3 style="margin-bottom: 1.5rem;">Select Seats from Grid</h3>
+            <div class="screen-indicator">STAGE / SCREEN THIS WAY</div>
+            
+            <div id="booking-seating-grid" class="seating-grid">
+                <!-- Seating cells are injected by script.js -->
+            </div>
+
+            <!-- Legend indicators -->
+            <div class="seating-legend">
+                <div class="legend-item">
+                    <div class="seat-sample available"></div>
+                    <span>Available</span>
+                </div>
+                <div class="legend-item">
+                    <div class="seat-sample selected"></div>
+                    <span>Selected</span>
+                </div>
+                <div class="legend-item">
+                    <div class="seat-sample occupied"></div>
+                    <span>Occupied / Booked</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seating Summary and Booking Details -->
+        <div class="summary-panel glass">
+            <h3>Booking Summary</h3>
+            <br>
+            <div class="summary-details">
+                <div class="summary-row">
+                    <span>Event Name:</span>
+                    <strong id="bk-event-name" style="color:var(--text-main);">Event Title</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Attendee Name:</span>
+                    <strong id="bk-user-name" style="color:var(--text-main);">User Full Name</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Ticket Price:</span>
+                    <strong id="bk-ticket-price" style="color:var(--text-main);">₹0.00</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Selected Seats:</span>
+                    <strong id="summary-seat-numbers" style="color:var(--primary);">None</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Total Tickets Selected:</span>
+                    <strong id="summary-seat-count" style="color:var(--text-main);">0</strong>
+                </div>
+                <div class="summary-row total">
+                    <span>Total Amount:</span>
+                    <strong id="summary-total-amount" class="text-gradient">₹0.00</strong>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:1rem;">
+                <button onclick="window.history.back()" class="btn btn-secondary" style="flex:1;">Cancel</button>
+                <button id="confirm-booking-btn" onclick="processBookingConfirmation()" class="btn btn-primary" style="flex:2;" disabled>Confirm Reservation & Pay</button>
+            </div>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 3rem 0; border-top: 1px solid var(--border-glass); font-size: 0.88rem; color: var(--text-muted);">
+        <p>&copy; 2026 EventPass Systems.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

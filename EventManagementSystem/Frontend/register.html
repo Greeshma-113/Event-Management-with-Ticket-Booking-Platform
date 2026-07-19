@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - EventPass</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="navbar-container"></header>
+
+    <div class="auth-container glass" style="max-width: 520px; margin: 4rem auto;">
+        <div class="auth-header">
+            <h2>Create Account</h2>
+            <p>Sign up to start booking events</p>
+        </div>
+        
+        <form id="register-form">
+            <div class="form-group">
+                <label for="reg-name">Full Name</label>
+                <input type="text" id="reg-name" required placeholder="John Doe">
+            </div>
+            <div class="form-group">
+                <label for="reg-email">Email Address</label>
+                <input type="email" id="reg-email" required placeholder="john@example.com">
+            </div>
+            <div class="form-group">
+                <label for="reg-phone">Phone Number</label>
+                <input type="tel" id="reg-phone" required placeholder="9876543210">
+            </div>
+            <div class="form-group">
+                <label for="reg-city">City</label>
+                <input type="text" id="reg-city" required placeholder="Hyderabad">
+            </div>
+            <div class="form-group">
+                <label for="reg-password">Password</label>
+                <input type="password" id="reg-password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem; padding: 12px;">Register Now</button>
+        </form>
+
+        <div class="auth-footer">
+            Already have an account? <a href="login.html">Sign In</a>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 2rem 0; border-top: 1px solid var(--border-glass); font-size: 0.88rem; color: var(--text-muted);">
+        <p>&copy; 2026 EventPass Systems.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const full_name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const phone = document.getElementById('reg-phone').value;
+            const city = document.getElementById('reg-city').value;
+            const password = document.getElementById('reg-password').value;
+
+            try {
+                const res = await apiFetch('/users/add/', 'POST', {
+                    full_name, email, phone, city, password
+                });
+                
+                showToast('Registration successful! Redirecting to login...', 'success');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+            } catch (err) {
+                showToast(err.message || 'Registration failed.', 'error');
+            }
+        });
+    </script>
+</body>
+</html>

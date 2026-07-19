@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tickets - EventPass</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="navbar-container"></header>
+
+    <div class="history-layout">
+        <h1 style="margin-bottom: 2rem;">My Ticket <span class="text-gradient">Stubs</span></h1>
+
+        <!-- History navigation tabs -->
+        <div class="history-tabs">
+            <button id="tab-btn-upcoming" onclick="switchHistoryTab('upcoming')" class="tab-btn active">Upcoming Events</button>
+            <button id="tab-btn-past" onclick="switchHistoryTab('past')" class="tab-btn">Past History</button>
+        </div>
+
+        <!-- Ticket Card Listing Containers -->
+        <div id="upcoming-tickets" class="ticket-container">
+            <p class="text-muted" style="text-align:center; padding: 2rem;">Loading upcoming tickets...</p>
+        </div>
+
+        <div id="past-tickets" class="ticket-container" style="display:none;">
+            <p class="text-muted" style="text-align:center; padding: 2rem;">Loading booking history...</p>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 3rem 0; border-top: 1px solid var(--border-glass); font-size: 0.88rem; color: var(--text-muted);">
+        <p>&copy; 2026 EventPass Systems.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

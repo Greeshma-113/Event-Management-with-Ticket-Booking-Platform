@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment - EventPass</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="navbar-container"></header>
+
+    <div class="payment-layout">
+        <h1 style="margin-bottom: 2rem; text-align:center;">Secure Checkout</h1>
+
+        <!-- Order Summary Card -->
+        <div class="detail-card glass" style="margin-bottom: 2rem;">
+            <h3 style="font-size: 1.25rem;">Order Confirmation</h3>
+            <div class="summary-details" style="margin-top: 1rem;">
+                <div class="summary-row">
+                    <span>Booking Reference:</span>
+                    <strong id="pay-booking-id" style="color:var(--text-main);">#000</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Event Name:</span>
+                    <strong id="pay-event-name" style="color:var(--text-main);">Event</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Tickets Description:</span>
+                    <strong id="pay-tickets-count" style="color:var(--text-main);">0 Tickets</strong>
+                </div>
+                <div class="summary-row total" style="margin-top: 12px; padding-top: 12px;">
+                    <span>Total Billable Amount:</span>
+                    <strong id="pay-amount" class="text-gradient" style="font-size:1.5rem;">₹0.00</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Methods Card -->
+        <div class="detail-card glass">
+            <h3>Choose Payment Method</h3>
+            <br>
+            <div class="payment-options">
+                <div class="payment-method-card glass active" onclick="selectPaymentMethod(this, 'UPI')">
+                    <input type="radio" name="pay_method" value="UPI" checked>
+                    <i class="fas fa-mobile-alt" style="font-size: 1.5rem; color: var(--primary);"></i>
+                    <div>
+                        <strong>BHIM UPI / GPay / PhonePe</strong>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">Instant checkout using UPI App</div>
+                    </div>
+                </div>
+
+                <div class="payment-method-card glass" onclick="selectPaymentMethod(this, 'Credit Card')">
+                    <input type="radio" name="pay_method" value="Credit Card">
+                    <i class="far fa-credit-card" style="font-size: 1.5rem; color: var(--primary);"></i>
+                    <div>
+                        <strong>Credit Card</strong>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">Visa, MasterCard, RuPay cards accepted</div>
+                    </div>
+                </div>
+
+                <div class="payment-method-card glass" onclick="selectPaymentMethod(this, 'Debit Card')">
+                    <input type="radio" name="pay_method" value="Debit Card">
+                    <i class="fas fa-credit-card" style="font-size: 1.5rem; color: var(--primary);"></i>
+                    <div>
+                        <strong>Debit Card</strong>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">All commercial bank debit cards</div>
+                    </div>
+                </div>
+
+                <div class="payment-method-card glass" onclick="selectPaymentMethod(this, 'Net Banking')">
+                    <input type="radio" name="pay_method" value="Net Banking">
+                    <i class="fas fa-university" style="font-size: 1.5rem; color: var(--primary);"></i>
+                    <div>
+                        <strong>Net Banking</strong>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">Login to your bank's secure page</div>
+                    </div>
+                </div>
+
+                <div class="payment-method-card glass" onclick="selectPaymentMethod(this, 'Wallet')">
+                    <i class="fas fa-wallet" style="font-size: 1.5rem; color: var(--primary);"></i>
+                    <input type="radio" name="pay_method" value="Wallet">
+                    <div>
+                        <strong>Digital Wallets</strong>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">Paytm, AmazonPay, Mobikwik</div>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="processPaymentTransaction()" class="btn btn-primary" style="width: 100%; padding: 12px;"><i class="fas fa-lock"></i> Authorize & Pay Securely</button>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 3rem 0; border-top: 1px solid var(--border-glass); font-size: 0.88rem; color: var(--text-muted);">
+        <p>&copy; 2026 EventPass Systems.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

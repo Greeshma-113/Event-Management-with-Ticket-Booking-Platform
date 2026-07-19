@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - EventPass</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="navbar-container"></header>
+
+    <div class="dashboard-layout" style="max-width: 1300px;">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <div>
+                <h1>Platform <span class="text-gradient">Manager</span></h1>
+                <p class="text-muted">General administration console for all platform datasets</p>
+            </div>
+            <button id="admin-add-new-btn" class="btn btn-primary"><i class="fas fa-plus"></i> Add Record</button>
+        </div>
+
+        <!-- Admin Table Selector Tabs -->
+        <div class="admin-tab-row">
+            <button onclick="switchAdminTab('users')" class="admin-tab-btn active">Users Management</button>
+            <button onclick="switchAdminTab('events')" class="admin-tab-btn">Events Management</button>
+            <button onclick="switchAdminTab('venues')" class="admin-tab-btn">Venues Management</button>
+            <button onclick="switchAdminTab('bookings')" class="admin-tab-btn">Bookings Logs</button>
+            <button onclick="switchAdminTab('payments')" class="admin-tab-btn">Payments Ledger</button>
+        </div>
+
+        <!-- DataTable Container -->
+        <div class="dashboard-section glass" style="padding: 2rem; border-radius: var(--radius-md);">
+            <div id="admin-table-container">
+                <p class="text-muted" style="text-align:center; padding: 2rem;">Loading datasets...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Universal CRUD Modal for Admin Operations -->
+    <div id="admin-crud-modal" class="modal">
+        <div class="modal-content glass">
+            <span class="modal-close" onclick="closeAdminCrudModal()">&times;</span>
+            <h2 class="modal-title" id="crud-modal-title">Edit Record</h2>
+            
+            <form id="admin-crud-form" onsubmit="handleAdminCrudSubmit(event)">
+                <!-- Form fields will be dynamically injected based on selected tab and mode -->
+                <div id="crud-modal-fields"></div>
+                
+                <div style="display:flex; gap:1rem; margin-top:2rem;">
+                    <button type="button" class="btn btn-secondary" onclick="closeAdminCrudModal()" style="flex:1;">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="flex:2;">Save Record</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 3rem 0; border-top: 1px solid var(--border-glass); font-size: 0.88rem; color: var(--text-muted);">
+        <p>&copy; 2026 EventPass Systems.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

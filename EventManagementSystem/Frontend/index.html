@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventPass - Discover and Book Premium Events</title>
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Dynamic Navigation Header -->
+    <header id="navbar-container"></header>
+
+    <!-- Hero Banner Section -->
+    <section class="hero">
+        <h1>Unlocking <span class="text-gradient">Extraordinary</span> Experiences</h1>
+        <p>Discover, reserve, and experience top-tier concerts, workshops, conventions, and stand-ups near you. Secure your virtual pass in seconds.</p>
+        
+        <!-- Interactive search bar redirecting to events.html -->
+        <div class="search-filter-container glass" style="max-width: 600px; margin-bottom: 0;">
+            <div class="search-box" style="flex: 1;">
+                <i class="fas fa-search"></i>
+                <input type="text" id="home-search-input" placeholder="Search events, venues, cities..." onkeydown="if(event.key === 'Enter') window.location.href='events.html?search=' + encodeURIComponent(this.value)">
+            </div>
+            <button onclick="window.location.href='events.html?search=' + encodeURIComponent(document.getElementById('home-search-input').value)" class="btn btn-primary">Find Events</button>
+        </div>
+    </section>
+
+    <!-- Quick Event Categories -->
+    <section class="categories-sec">
+        <h2 class="sec-title">Explore by Category</h2>
+        <div class="category-grid">
+            <div class="category-card glass" onclick="filterCategory('Music Concert')">
+                <i class="fas fa-music"></i>
+                <span>Concerts</span>
+            </div>
+            <div class="category-card glass" onclick="filterCategory('Workshop')">
+                <i class="fas fa-tools"></i>
+                <span>Workshops</span>
+            </div>
+            <div class="category-card glass" onclick="filterCategory('Conference')">
+                <i class="fas fa-users"></i>
+                <span>Conferences</span>
+            </div>
+            <div class="category-card glass" onclick="filterCategory('Seminar')">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span>Seminars</span>
+            </div>
+            <div class="category-card glass" onclick="filterCategory('Sports')">
+                <i class="fas fa-running"></i>
+                <span>Sports</span>
+            </div>
+            <div class="category-card glass" onclick="filterCategory('Comedy Show')">
+                <i class="fas fa-laugh"></i>
+                <span>Comedy</span>
+            </div>
+            <div class="category-card glass" onclick="filterCategory('Cultural Event')">
+                <i class="fas fa-theater-masks"></i>
+                <span>Cultural</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Events Listing -->
+    <section class="events-sec" style="padding-top: 0;">
+        <div class="sec-title">
+            <h2>Featured Events</h2>
+            <a href="events.html" style="font-size: 0.95rem; color: var(--primary); font-weight: 600;">View All Events <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div id="featured-events-container" class="events-grid">
+            <!-- Dynamically populated by script.js -->
+            <div style="grid-column: 1/-1; text-align:center; padding: 2rem;" class="text-muted">Loading featured events...</div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 3rem 0; border-top: 1px solid var(--border-glass); font-size: 0.88rem; color: var(--text-muted);">
+        <p>&copy; 2026 EventPass Systems. All rights reserved.</p>
+    </footer>
+
+    <!-- Global scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
